@@ -1,0 +1,16 @@
+{
+  "name": "saig-hackathon",
+  "owner": { "name": "zhengsuanfa", "url": "https://github.com/zhengsuanfa" },
+  "metadata": {
+    "description": "SAIG 黑客松作品合集附带的开发方法 skill。"
+  },
+  "plugins": [
+    {
+      "name": "saig-hackathon-delivery",
+      "source": "./",
+      "description": "多赛题黑客松从拆题到交付的完整做法：真实接入大模型、去硬编码审查、评审视频、部署、README、表单提交。",
+      "version": "1.0.0",
+      "license": "MIT"
+    }
+  ]
+}

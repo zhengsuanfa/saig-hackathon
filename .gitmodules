@@ -1,0 +1,45 @@
+[submodule "projects/01-10-jiang-an"]
+	path = projects/01-10-jiang-an
+	url = https://github.com/zhengsuanfa/jiang-an.git
+	branch = main
+	shallow = true
+[submodule "projects/11-16-tuntun-huzhu"]
+	path = projects/11-16-tuntun-huzhu
+	url = https://github.com/zhengsuanfa/tuntun-huzhu.git
+	branch = main
+	shallow = true
+[submodule "projects/17-21-taoxianju"]
+	path = projects/17-21-taoxianju
+	url = https://github.com/zhengsuanfa/taoxianju.git
+	branch = main
+	shallow = true
+[submodule "projects/22-streetprint"]
+	path = projects/22-streetprint
+	url = https://github.com/zhengsuanfa/saig-22-streetprint.git
+	branch = main
+	shallow = true
+[submodule "projects/23-jiangan-guide"]
+	path = projects/23-jiangan-guide
+	url = https://github.com/zhengsuanfa/saig-23-jiangan-guide.git
+	branch = main
+	shallow = true
+[submodule "projects/24-culture-events"]
+	path = projects/24-culture-events
+	url = https://github.com/zhengsuanfa/saig-24-culture-events.git
+	branch = main
+	shallow = true
+[submodule "projects/25-aigc-check"]
+	path = projects/25-aigc-check
+	url = https://github.com/zhengsuanfa/saig-25-aigc-check.git
+	branch = main
+	shallow = true
+[submodule "projects/26-29-fengniao"]
+	path = projects/26-29-fengniao
+	url = https://github.com/zhengsuanfa/fengniao-saig.git
+	branch = main
+	shallow = true
+[submodule "projects/30-34-spu-community"]
+	path = projects/30-34-spu-community
+	url = https://github.com/zhengsuanfa/spu-community.git
+	branch = main
+	shallow = true

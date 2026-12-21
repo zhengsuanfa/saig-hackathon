@@ -1,0 +1,11 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+*.mp4
+*.mov
+*.webm
+*.wav
+*.m4a
+node_modules/
+__pycache__/
