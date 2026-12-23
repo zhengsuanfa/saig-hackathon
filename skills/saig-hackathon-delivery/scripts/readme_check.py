@@ -44,7 +44,8 @@ FORBIDDEN = {
 EMAIL_OK = re.compile(r'@(example\.(com|org|net)|[\w-]+\.(local|test|invalid|example))$|^(noreply|no-reply)@|^git@github\.com$', re.I)
 
 ENV_EXAMPLE = re.compile(r'\.(example|sample|template|dist)$', re.I)
-SECRET_LINE = re.compile(r'\s*(?:export\s+)?([A-Za-z0-9_]*(?:KEY|TOKEN|SECRET|PASS|PASSWORD)[A-Za-z0-9_]*)\s*=\s*(.+)', re.I)
+# 变量名含 KEYCHAIN 的是钥匙串条目名或账户名，不是密钥值，排除掉以免误报
+SECRET_LINE = re.compile(r'\s*(?:export\s+)?(?![A-Za-z0-9_]*KEYCHAIN)([A-Za-z0-9_]*(?:KEY|TOKEN|SECRET|PASS|PASSWORD)[A-Za-z0-9_]*)\s*=\s*(.+)', re.I)
 
 
 def git(repo, *args, stdin=None):

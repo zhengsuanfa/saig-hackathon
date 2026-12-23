@@ -47,7 +47,8 @@ KEYCHAIN = [
 PLACEHOLDER = re.compile(r'test|fake|dummy|example|mock|placeholder|sample|wrong|not-a|deliberately|redact|unit|x{4,}|0{8,}', re.I)
 ENV_EXAMPLE = re.compile(r'\.(example|sample|template|dist)$', re.I)
 ENV_NAME = re.compile(r'(^|/)\.env(\.[^/]*)?$')
-SECRET_LINE = re.compile(r'\s*(?:export\s+)?([A-Za-z0-9_]*(?:KEY|TOKEN|SECRET|PASS|PASSWORD)[A-Za-z0-9_]*)\s*=\s*(.+)', re.I)
+# 变量名含 KEYCHAIN 的是钥匙串条目名或账户名，不是密钥值，排除掉以免误报
+SECRET_LINE = re.compile(r'\s*(?:export\s+)?(?![A-Za-z0-9_]*KEYCHAIN)([A-Za-z0-9_]*(?:KEY|TOKEN|SECRET|PASS|PASSWORD)[A-Za-z0-9_]*)\s*=\s*(.+)', re.I)
 
 
 def git(repo, *args, stdin=None):
@@ -93,6 +94,8 @@ def read_secret_values(files):
 def read_words(path):
     if not path:
         return set()
+    if not os.path.isfile(os.path.expanduser(path)):
+        sys.exit(f'私有词清单不存在：{path}（没有扫描，不能当作通过）')
     with open(os.path.expanduser(path), encoding='utf-8') as fh:
         return {w.strip() for w in fh if w.strip() and not w.startswith('#') and len(w.strip()) >= 2}
 
