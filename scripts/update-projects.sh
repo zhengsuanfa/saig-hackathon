@@ -11,6 +11,10 @@ for d in projects/*/; do
   cp "${d}"docs/readme/preview-*.jpg "gallery/$n/"
 done
 cp projects/17-21-taoxianju/docs/cover.jpg gallery/17-21-taoxianju/cover.jpg
+# README 项目表里的提交号跟着子模块走
+for d in projects/*/; do
+  p="${d%/}" h="$(git -C "$d" rev-parse --short=7 HEAD)" perl -pi -e 's/(\[子模块\]\(\Q$ENV{p}\E\) `)[0-9a-f]{7}`/$1$ENV{h}`/g' README.md
+done
 python3 scripts/make_cover.py
 git submodule status
 git status --short
